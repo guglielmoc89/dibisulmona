@@ -462,6 +462,22 @@ h1,h2,h3,.stats b{font-variant-numeric:lining-nums}
 .soc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
 .soc svg .f{fill:currentColor;stroke:none}
 @media(max-width:400px){.soc-row .btn{padding:16px 20px;font-size:12px}.soc{width:48px;height:48px}}
+
+/* categorie trattamenti: pillole, scorrimento solo orizzontale */
+.tabs-x{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;border-bottom:0;margin:0 -22px 18px;padding:2px 22px 4px;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.tabs-x.atend{-webkit-mask-image:none;mask-image:none}
+.tabs-x button{flex:none;padding:11px 18px;border:1px solid var(--line);border-radius:99px;background:#fff;color:#4e423e;font:600 12.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tabs-x button:hover{border-color:var(--ink)}
+.tabs-x button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs-x button.on:after{display:none}
+@media(min-width:901px){.tabs-x{margin:0 0 22px;padding:2px 0 4px;flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}}
+
+.hrs{border-collapse:collapse;width:100%;max-width:340px;font-size:16px;background:none}
+.hrs th,.hrs td{padding:6px 0;border:0;border-bottom:1px dotted var(--line);text-align:left;font-weight:400;background:none;vertical-align:baseline}
+.hrs th{padding-right:18px;white-space:nowrap}
+.hrs td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hrs td.cl{color:var(--acc-d)}
+.hrs tr:last-child th,.hrs tr:last-child td{border-bottom:0}
 </style>
 </head>
 <body>
@@ -499,7 +515,7 @@ const ASSETS = {"centro_insegna": "assets/centro_insegna.jpg", "centro_reception
 <script>
 /* ---------- Contenuti di default (modificabili dal pannello Gestione) ---------- */
 const DEFAULT = {
-  brand:{name:"DIBI Center Sulmona",tag:"DIBI Milano",logo:"asset:logo",logoWhite:"asset:logo_white",address:"Via William Di Carlo, 19 – 67039 Sulmona (AQ)",phone:"0864 210777",mobile:"+39 334 521 1237",whatsapp:"393345211237",email:"",hours:"Lun–Ven 9:00–19:00 · Sab 9:00–13:00 · Dom chiuso",instagram:"https://www.instagram.com/dibicentersulmona/",facebook:"https://www.facebook.com/Dibi.centerSulmona/",piva:"P.IVA 00000000000"},
+  brand:{name:"DIBI Center Sulmona",tag:"DIBI Milano",logo:"asset:logo",logoWhite:"asset:logo_white",address:"Via William Di Carlo, 19 – 67039 Sulmona (AQ)",phone:"0864 210777",mobile:"+39 334 521 1237",whatsapp:"393345211237",email:"",hours:"Lunedì – Venerdì | 9:00 – 19:00\nSabato | 9:00 – 13:00\nDomenica | Chiuso",instagram:"https://www.instagram.com/dibicentersulmona/",facebook:"https://www.facebook.com/Dibi.centerSulmona/",piva:"P.IVA 00000000000"},
   shop:{showPrices:false,showListPrices:false,listMsg:"Ciao DIBI Center! Vorrei ricevere il listino prezzi aggiornato.",waIntro:"Ciao DIBI Center! Vorrei informazioni su questi prodotti:",note:"Ritiro in istituto a Sulmona o spedizione da concordare."},
   center:{
     eyebrow:"Centro ufficiale DIBI Milano · Sulmona",
@@ -713,7 +729,7 @@ function renderFoot(){
   const b=S.brand;
   $("#foot").innerHTML=`<div class="wrap"><div class="ft">
     <div><div class="logo">${R(b.logoWhite)?`<img src="${esc(R(b.logoWhite))}" alt="${esc(b.name)}">`:esc(b.name)}</div></div>
-    <div><h4>Il centro</h4><p>${esc(b.address)}<br>${esc(b.hours).split(" · ").join("<br>")}</p></div>
+    <div><h4>Il centro</h4><p>${esc(b.address)}</p></div>
     <div><h4>Contatti</h4><p><a href="${tel(b.phone)}">${esc(b.phone)}</a><br><a href="${tel(b.mobile)}">${esc(b.mobile)}</a><br><a href="${esc(wa())}" ${ext}>WhatsApp</a>${b.email?`<br>${esc(b.email)}`:""}</p></div>
     <div><h4>Seguici</h4><p>${b.instagram?`<a href="${esc(b.instagram)}" ${ext}>Instagram</a><br>`:""}${b.facebook?`<a href="${esc(b.facebook)}" ${ext}>Facebook</a><br>`:""}<a href="#/shop">Prodotti DIBI Milano</a><br><a href="#/specialista">Dermopigmentazione</a></p></div>
   </div><div class="ft-b"><span>© ${new Date().getFullYear()} ${esc(b.name)} · ${esc(b.piva)}</span><span>Privacy · Cookie · <a href="#/admin">Area riservata</a></span></div><p class="credit">Design with <span class="heart" aria-label="amore">♥</span> by <a href="https://willabstudio.com" target="_blank" rel="noopener">Willab Studio</a></p></div>`;
@@ -739,10 +755,16 @@ function shopTeaser(fn,title){
 const SOC={
  ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" class="f"/></svg>',
  fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg>'};
+/* orari: una riga per voce, «Giorni | Orario» (accetta anche il vecchio formato con i punti) */
+function hoursHTML(){
+  const raw=String(S.brand.hours||""); const lines=(raw.includes("\n")?raw.split("\n"):raw.split(" · ")).map(l=>l.trim()).filter(Boolean);
+  return `<table class="hrs">${lines.map(l=>{let [d,h]=l.includes("|")?l.split("|"):[l.replace(/\s+\S+$/,""),l.match(/\S+$/)?.[0]||""];
+    h=(h||"").trim(); return `<tr><th>${esc(d.trim())}</th><td class="${/chius/i.test(h)?"cl":""}">${esc(h)}</td></tr>`}).join("")}</table>`;
+}
 function leadForm(id,title,sub,options,src){
   const b=S.brand;
   return `<section id="${id}" class="alt"><div class="wrap split-g top"><div class="rv"><span class="eyebrow">Contatti</span><h2>${T(title)}</h2><p class="muted">${esc(sub)}</p>
-  <dl class="info"><dt>Dove</dt><dd>${esc(b.address)}</dd><dt>Telefono</dt><dd><a href="${tel(b.phone)}">${esc(b.phone)}</a> · <a href="${tel(b.mobile)}">${esc(b.mobile)}</a></dd><dt>Orari</dt><dd>${esc(b.hours)}</dd></dl>
+  <dl class="info"><dt>Dove</dt><dd>${esc(b.address)}</dd><dt>Telefono</dt><dd><a href="${tel(b.phone)}">${esc(b.phone)}</a> · <a href="${tel(b.mobile)}">${esc(b.mobile)}</a></dd><dt>Orari</dt><dd>${hoursHTML()}</dd></dl>
   <div class="ctas soc-row"><a class="btn" href="${esc(wa())}" ${ext}>Scrivici su WhatsApp</a>${b.instagram?`<a class="soc" ${ext} href="${esc(b.instagram)}" aria-label="Instagram">${SOC.ig}</a>`:""}${b.facebook?`<a class="soc" ${ext} href="${esc(b.facebook)}" aria-label="Facebook">${SOC.fb}</a>`:""}</div></div>
   <form class="f lf rv" data-lead="${src}"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
     <div class="row2"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telefono<input name="tel" type="tel" required autocomplete="tel"></label></div>
@@ -758,13 +780,26 @@ function leadForm(id,title,sub,options,src){
 function listinoSec(){
   if(!S.listino||!S.listino.length) return "";
   const cats=S.listino.map(l=>l.cat); if(!cats.includes(ui.lcat)) ui.lcat=cats[0];
-  const cur=S.listino.find(l=>l.cat===ui.lcat);
-  const rows=String(cur.items||"").split("\n").map(r=>r.trim()).filter(Boolean).map(r=>{const [n,p]=r.split("|");return `<div><span>${esc((n||"").trim())}</span>${S.shop.showListPrices&&p?`<b>${esc(p.trim())}</b>`:""}</div>`}).join("");
-  return `<section id="listino"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Trattamenti</span><h2>Tutti i *trattamenti*`.replace("*trattamenti*","<em>trattamenti</em>")+`</h2></div>
-    <div class="tabs-x" role="tablist">${cats.map(c=>`<button class="${c===ui.lcat?"on":""}" data-act="lcat" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-    <div class="lst">${rows}</div>
+  const rows=listRows();
+  return `<section id="listino"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Trattamenti</span><h2>Tutti i <em>trattamenti</em></h2></div>
+    <div class="tabs-x" role="tablist" aria-label="Categorie di trattamenti">${cats.map(c=>`<button role="tab" aria-selected="${c===ui.lcat}" class="${c===ui.lcat?"on":""}" data-act="lcat" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+    <div class="lst" id="lstrows">${rows}</div>
     <div class="ask"><div><h3>Desideri il listino prezzi aggiornato?</h3><p class="muted">Te lo inviamo su WhatsApp, insieme alle proposte del momento.</p></div>
     <a class="btn" ${ext} href="${esc(waLink(S.shop.listMsg))}" data-act="listreq">Richiedi il listino</a></div></div></section>`;
+}
+/* righe della categoria scelta */
+function setLcat(cat){
+  ui.lcat=cat; const box=document.querySelector("#listino .tabs-x"), rows=$("#lstrows"); if(!box||!rows) return;
+  box.querySelectorAll("button").forEach(b=>{const on=b.dataset.cat===cat;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+  rows.innerHTML=listRows();
+  const b=box.querySelector("button.on"); if(b) box.scrollTo({left:Math.max(0,b.offsetLeft-box.offsetLeft-16),behavior:"smooth"});
+  tabsEdge(box);
+}
+function tabsEdge(box){ box.classList.toggle("atend", box.scrollLeft+box.clientWidth>=box.scrollWidth-4) }
+document.addEventListener("scroll",e=>{ if(e.target.classList&&e.target.classList.contains("tabs-x")) tabsEdge(e.target) },true);
+function listRows(){
+  const cur=S.listino.find(l=>l.cat===ui.lcat)||S.listino[0];
+  return String(cur.items||"").split("\n").map(r=>r.trim()).filter(Boolean).map(r=>{const [n,p]=r.split("|");return `<div><span>${esc((n||"").trim())}</span>${S.shop.showListPrices&&p?`<b>${esc(p.trim())}</b>`:""}</div>`}).join("");
 }
 function resultsSec(list,title,sub){
   const l=(list||[]).filter(r=>R(r.before)&&R(r.after)); if(!l.length) return "";
@@ -800,7 +835,7 @@ function spaceSec(){
   const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("DIBI Center "+b.address);
   return `<section id="centro"><div class="wrap space"><div class="space-m rv">${ph(c.spaceImg,"")}${R(c.spaceImg2)?ph(c.spaceImg2,"","ins"):""}</div>
     <div class="rv"><span class="eyebrow">Il centro</span><h2>${T(c.spaceTitle)}</h2><p class="muted">${esc(c.spaceText)}</p>
-    <dl class="info"><dt>Dove</dt><dd>${esc(b.address)}</dd><dt>Orari</dt><dd>${esc(b.hours)}</dd></dl>
+    <dl class="info"><dt>Dove</dt><dd>${esc(b.address)}</dd></dl>
     <div class="ctas"><a class="btn" href="${esc(maps)}" ${ext}>Come arrivare</a><a class="btn ghost" href="${esc(wa())}" ${ext}>Prenota</a></div></div></div></section>`;
 }
 function teamSec(){
@@ -967,7 +1002,7 @@ function pAdmin(){
   if(!ADM.ok) return pLogin();
   let p="";
   switch(ui.tab){
-    case "generali": p=`<h2>Dati centro & shop</h2>${box(fld("Nome centro","brand.name")+imgFld("Logo (intestazione)","brand.logo")+imgFld("Logo chiaro (piè di pagina)","brand.logoWhite")+fld("Indirizzo","brand.address")+`<div class="row2">${fld("Telefono fisso","brand.phone")}${fld("Cellulare","brand.mobile")}</div>`+fld("WhatsApp (solo numeri, con prefisso 39)","brand.whatsapp")+`<div class="row2">${fld("Instagram (link)","brand.instagram")}${fld("Facebook (link)","brand.facebook")}</div>`+fld("Email (lascia vuoto per non mostrarla)","brand.email")+``+fld("Orari","brand.hours")+fld("Dati fiscali","brand.piva"))}
+    case "generali": p=`<h2>Dati centro & shop</h2>${box(fld("Nome centro","brand.name")+imgFld("Logo (intestazione)","brand.logo")+imgFld("Logo chiaro (piè di pagina)","brand.logoWhite")+fld("Indirizzo","brand.address")+`<div class="row2">${fld("Telefono fisso","brand.phone")}${fld("Cellulare","brand.mobile")}</div>`+fld("WhatsApp (solo numeri, con prefisso 39)","brand.whatsapp")+`<div class="row2">${fld("Instagram (link)","brand.instagram")}${fld("Facebook (link)","brand.facebook")}</div>`+fld("Email (lascia vuoto per non mostrarla)","brand.email")+``+fld("Orari (una riga per voce:  Giorni | Orario)","brand.hours","textarea")+fld("Dati fiscali","brand.piva"))}
       <div class="sub">Listino trattamenti</div>${box(fld("Mostra i prezzi dei trattamenti sul sito","shop.showListPrices","check")+fld("Messaggio WhatsApp «Richiedi il listino»","shop.listMsg","textarea"))}
       <div class="sub">Catalogo & WhatsApp</div>${box(fld("Mostra i prezzi nel catalogo prodotti","shop.showPrices","check")+fld("Testo iniziale del messaggio WhatsApp","shop.waIntro","textarea")+fld("Nota su ritiro / spedizione","shop.note"))}`;break;
     case "centro": p=`<h2>Pagina Centro</h2><p class="hint">Nei titoli puoi scrivere una parola tra asterischi, es. *bellezza*, per metterla in corsivo rosato.</p><div class="sub">Apertura</div>${box(fld("Occhiello","center.eyebrow")+fld("Titolo","center.heroTitle")+fld("Sottotitolo","center.heroSub","textarea")+imgFld("Video o immagine di apertura","center.heroImg"))}
@@ -1061,7 +1096,7 @@ document.addEventListener("click",e=>{
   switch(a){
     case "menu": {const o=$("#links").classList.toggle("open");document.body.classList.toggle("menu-open",o);headerState();break;}
     case "next": {const h=document.querySelector(".hero-x");if(h&&h.nextElementSibling)h.nextElementSibling.scrollIntoView({behavior:"smooth"});break;}
-    case "rit": {ui.lcat=t.dataset.cat;const el=document.getElementById("listino");if(el){el.outerHTML=listinoSec();reveal();document.getElementById("listino").scrollIntoView({behavior:"smooth"})}break;}
+    case "rit": {setLcat(t.dataset.cat);const el=document.getElementById("listino");if(el)el.scrollIntoView({behavior:"smooth"});break;}
     case "scroll": document.getElementById(t.dataset.to)?.scrollIntoView({behavior:"smooth"});break;
     case "cart": ui.done=null; openDrawer();break;
     case "close": closeAll();break;
@@ -1078,7 +1113,7 @@ document.addEventListener("click",e=>{
     case "bas": {const row=$("#barow");if(row){const w=row.firstElementChild.getBoundingClientRect().width+18;row.scrollBy({left:w*(+t.dataset.d),behavior:"smooth"})}break;}
     case "more": ui.limit+=12;renderGrid();break;
     case "listreq": postLead({src:"Listino",servizio:"Listino prezzi",msg:"Richiesta listino via WhatsApp"});break;
-    case "lcat": {ui.lcat=t.dataset.cat;const el=document.getElementById("listino");if(el){el.outerHTML=listinoSec();reveal()}break;}
+    case "lcat": setLcat(t.dataset.cat);break;
     case "tab": ui.tab=t.dataset.tab;if(ui.tab==="richieste")loadLeads();render();break;
     case "ladd": S[k].push(BLANK[k]());persist();render(true);break;
     case "ldel": if(confirm("Eliminare questo elemento?")){S[k].splice(i,1);persist();render(true)}break;
