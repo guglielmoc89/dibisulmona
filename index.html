@@ -455,6 +455,13 @@ h1,h2,h3,.stats b{font-variant-numeric:lining-nums}
 @keyframes breathe{0%,100%{transform:scale(.94);opacity:.8}50%{transform:scale(1);opacity:1}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.sp-logo,.sp-ring circle,.pimg.has::before,.pimg.has::after{animation:none}.sp-ring circle{stroke-dashoffset:0}}
+
+.soc-row{flex-wrap:nowrap;gap:12px}
+.soc{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;color:var(--ink);transition:background .3s,color .3s}
+.soc:hover{background:var(--ink);color:#fff}
+.soc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+.soc svg .f{fill:currentColor;stroke:none}
+@media(max-width:400px){.soc-row .btn{padding:16px 20px;font-size:12px}.soc{width:48px;height:48px}}
 </style>
 </head>
 <body>
@@ -729,11 +736,14 @@ function shopTeaser(fn,title){
   if(!list.length) return "";
   return `<section><div class="wrap"><div class="sec-h row rv"><div><span class="eyebrow">Prodotti DIBI Milano</span><h2>${T(title)}</h2></div><a class="link-a" href="#/shop">Tutto il catalogo</a></div><div class="grid g4">${list.map(pcard).join("")}</div></div></section>`;
 }
+const SOC={
+ ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" class="f"/></svg>',
+ fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg>'};
 function leadForm(id,title,sub,options,src){
   const b=S.brand;
   return `<section id="${id}" class="alt"><div class="wrap split-g top"><div class="rv"><span class="eyebrow">Contatti</span><h2>${T(title)}</h2><p class="muted">${esc(sub)}</p>
   <dl class="info"><dt>Dove</dt><dd>${esc(b.address)}</dd><dt>Telefono</dt><dd><a href="${tel(b.phone)}">${esc(b.phone)}</a> · <a href="${tel(b.mobile)}">${esc(b.mobile)}</a></dd><dt>Orari</dt><dd>${esc(b.hours)}</dd></dl>
-  <div class="ctas"><a class="btn" href="${esc(wa())}" ${ext}>Scrivici su WhatsApp</a>${b.instagram?`<a class="link-a" ${ext} href="${esc(b.instagram)}">Instagram</a>`:""}${b.facebook?`<a class="link-a" ${ext} href="${esc(b.facebook)}">Facebook</a>`:""}</div></div>
+  <div class="ctas soc-row"><a class="btn" href="${esc(wa())}" ${ext}>Scrivici su WhatsApp</a>${b.instagram?`<a class="soc" ${ext} href="${esc(b.instagram)}" aria-label="Instagram">${SOC.ig}</a>`:""}${b.facebook?`<a class="soc" ${ext} href="${esc(b.facebook)}" aria-label="Facebook">${SOC.fb}</a>`:""}</div></div>
   <form class="f lf rv" data-lead="${src}"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
     <div class="row2"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telefono<input name="tel" type="tel" required autocomplete="tel"></label></div>
     <label>Email<input name="email" type="email" autocomplete="email"></label>
