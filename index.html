@@ -478,6 +478,48 @@ h1,h2,h3,.stats b{font-variant-numeric:lining-nums}
 .hrs td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hrs td.cl{color:var(--acc-d)}
 .hrs tr:last-child th,.hrs tr:last-child td{border-bottom:0}
+
+/* footer essenziale */
+footer{background:var(--bg2);color:var(--muted);padding:34px 0 30px;font-size:13.5px;border-top:1px solid var(--line)}
+.ft-min{display:grid;gap:6px;text-align:left}
+.ft-min p{margin:0;line-height:1.6}
+footer a,footer .ft-min a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+footer a:hover{color:var(--acc-d)}
+footer .credit{margin:0;text-align:left;font-size:13.5px;letter-spacing:0;color:var(--muted)}
+footer .credit a{color:var(--ink);border-bottom:1px solid var(--line)}
+footer .credit .heart{color:var(--acc)}
+
+/* catalogo: barra filtri fissa */
+.shop-sec{padding-top:0}
+.shopbar{position:sticky;top:76px;z-index:22;display:flex;align-items:center;gap:10px;margin:0 -28px 6px;padding:12px 28px;background:rgba(250,246,241,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.chips-x{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.chips-x::-webkit-scrollbar{display:none}
+.chips-x .chip{flex:none;background:#fff}
+.chips-x .chip.on{background:var(--ink)}
+.fbtn{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:10px 16px;font:600 12.5px var(--sans);letter-spacing:.04em;cursor:pointer}
+.fbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.fbtn.on{background:var(--acc-d);border-color:var(--acc-d);color:#fff}
+.fcount{margin:14px 0 18px}
+.fscrim{position:fixed;inset:0;z-index:44;background:rgba(25,18,16,.45);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.fscrim.show{opacity:1;visibility:visible}
+.fpanel{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-radius:20px 20px 0 0;padding:20px 22px calc(22px + env(safe-area-inset-bottom));display:grid;gap:14px;transform:translateY(105%);transition:transform .4s var(--ease);max-height:85vh;overflow:auto;box-shadow:0 -10px 40px rgba(20,14,12,.18)}
+.fpanel.open{transform:none}
+@media(min-width:700px){.fpanel{left:50%;right:auto;width:520px;margin-left:-260px;bottom:24px;border-radius:16px}}
+.fp-h{display:flex;justify-content:space-between;align-items:center}
+.fp-h h3{margin:0;font-size:1.8rem;font-weight:500}
+.fp-l{display:grid;gap:6px;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#4e423e}
+.fp-l input,.fp-l select{font:400 16px var(--sans);text-transform:none;letter-spacing:0}
+.fp-sels{display:grid;gap:14px}
+.fp-a{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.fp-a .btn{flex:1}
+body.fopen .mbar,body.fopen .cartpill{visibility:hidden}
+@media(max-width:900px){.shopbar{top:64px;margin:0 -22px 6px;padding:10px 22px}}
+
+/* carosello: lo «snap» rispetta il margine sinistro */
+.ba-row{scroll-padding-inline:22px;padding-right:22px}
+.ba-row::after{content:"";flex:0 0 4px}
+@media(max-width:900px){.rituals{scroll-padding-inline:22px}.rituals::after{content:"";flex:0 0 8px}}
+@media(min-width:601px){.ba-row{margin:0 -28px;padding:0 28px 4px;scroll-padding-inline:28px}}
 </style>
 </head>
 <body>
@@ -727,12 +769,11 @@ function renderNav(r){
 }
 function renderFoot(){
   const b=S.brand;
-  $("#foot").innerHTML=`<div class="wrap"><div class="ft">
-    <div><div class="logo">${R(b.logoWhite)?`<img src="${esc(R(b.logoWhite))}" alt="${esc(b.name)}">`:esc(b.name)}</div></div>
-    <div><h4>Il centro</h4><p>${esc(b.address)}</p></div>
-    <div><h4>Contatti</h4><p><a href="${tel(b.phone)}">${esc(b.phone)}</a><br><a href="${tel(b.mobile)}">${esc(b.mobile)}</a><br><a href="${esc(wa())}" ${ext}>WhatsApp</a>${b.email?`<br>${esc(b.email)}`:""}</p></div>
-    <div><h4>Seguici</h4><p>${b.instagram?`<a href="${esc(b.instagram)}" ${ext}>Instagram</a><br>`:""}${b.facebook?`<a href="${esc(b.facebook)}" ${ext}>Facebook</a><br>`:""}<a href="#/shop">Prodotti DIBI Milano</a><br><a href="#/specialista">Dermopigmentazione</a></p></div>
-  </div><div class="ft-b"><span>© ${new Date().getFullYear()} ${esc(b.name)} · ${esc(b.piva)}</span><span>Privacy · Cookie · <a href="#/admin">Area riservata</a></span></div><p class="credit">Design with <span class="heart" aria-label="amore">♥</span> by <a href="https://willabstudio.com" target="_blank" rel="noopener">Willab Studio</a></p></div>`;
+  $("#foot").innerHTML=`<div class="wrap ft-min">
+    <p>© ${new Date().getFullYear()} ${esc(b.name)}${b.piva?` · ${esc(b.piva)}`:""}</p>
+    <p><a href="#/admin">Area riservata</a></p>
+    <p class="credit">Design with <span class="heart" aria-label="amore">♥</span> by <a href="https://willabstudio.com" target="_blank" rel="noopener">Willab Studio</a></p>
+  </div>`;
 }
 const ICO = {"home": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z\"/></svg>", "brow": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z\"/><circle cx=\"12\" cy=\"12\" r=\"2.8\"/></svg>", "prod": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"7\" y=\"8\" width=\"10\" height=\"13\" rx=\"2\"/><path d=\"M9.5 8V5.5h5V8M10 3h4\"/></svg>", "call": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z\"/></svg>", "wa": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20l1.2-3.8A8.5 8.5 0 1 1 8 19z\"/><path d=\"M9 9.5c.3 2 2.3 4.3 5 5l1.2-1.4-1.8-1-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-1-1.8z\"/></svg>"};
 function renderBar(r){
@@ -879,8 +920,9 @@ function pSpecialista(){
 }
 function pShop(){
   return `<section class="page-h"><div class="wrap"><span class="eyebrow">Prodotti DIBI Milano</span><h1>Il <em>catalogo</em></h1><p class="muted" style="max-width:56ch">Scegli i prodotti e inviaci la richiesta su WhatsApp: ti rispondiamo con disponibilità e consigli. ${esc(S.shop.note)}</p>
-  <input id="q" class="search" placeholder="Cerca un prodotto…" value="${esc(ui.q)}"></div></section><section class="pt0"><div class="wrap"><div id="shopbody"></div></div></section>`;
+  </div></section><section class="pt0 shop-sec"><div class="wrap"><div id="shopbody"></div></div></section>`;
 }
+const FICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
 function renderGrid(){
   const el=$("#shopbody"); if(!el) return;
   const act=S.products.filter(p=>p.active);
@@ -891,12 +933,28 @@ function renderGrid(){
   if(!lines.includes(ui.line)) ui.line=""; if(!needs.includes(ui.need)) ui.need=""; if(!texs.includes(ui.tex)) ui.tex="";
   const q=ui.q.trim().toLowerCase();
   const list=inCat.filter(p=>(!ui.line||p.line===ui.line)&&(!ui.need||p.need===ui.need)&&(!ui.tex||p.texture===ui.tex)&&(!q||[p.name,p.short,p.line,p.need,p.texture].join(" ").toLowerCase().includes(q)));
-  const sel=(id,label,opts,v)=>`<label class="hint" style="display:grid;gap:4px">${label}<select data-filter="${id}"><option value="">Tutte</option>${opts.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select></label>`;
-  el.innerHTML=`<div class="chips">${cats.map(c=>`<button class="chip ${c===ui.cat?"on":""}" data-act="cat" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-  <div class="filters">${sel("line","Linea",lines,ui.line)}${sel("need","Esigenza",needs,ui.need)}${sel("tex","Texture",texs,ui.tex)}</div>
-  <p class="hint" style="margin:0 0 16px">${list.length} prodotti${ui.line||ui.need||ui.tex?` · <button class="link" data-act="clearf">Annulla filtri</button>`:""}</p>
-  ${list.length?`<div class="grid g4">${list.slice(0,ui.limit).map(pcard).join("")}</div>${list.length>ui.limit?`<div style="text-align:center;margin-top:40px"><button class="btn ghost" data-act="more">Mostra altri prodotti (${list.length-ui.limit})</button></div>`:""}`:`<div class="empty">Nessun prodotto trovato.</div>`}`;
+  const nf=[ui.line,ui.need,ui.tex,ui.q.trim()].filter(Boolean).length;
+  if(!$("#shopbar")){
+    el.innerHTML=`<div class="shopbar" id="shopbar"><div class="chips-x" id="chipsx"></div><button class="fbtn" id="fbtn" data-act="filters" aria-haspopup="dialog"></button></div>
+    <p class="hint fcount" id="fcount"></p><div id="fgrid"></div>
+    <div class="fscrim" id="fscrim" data-act="fclose"></div>
+    <div class="fpanel" id="fpanel" role="dialog" aria-label="Filtra i prodotti"><div class="fp-h"><h3>Filtra i prodotti</h3><button class="x" data-act="fclose" aria-label="Chiudi">×</button></div>
+      <label class="fp-l">Cerca<input id="q" type="search" placeholder="Nome, linea, esigenza…" value="${esc(ui.q)}" autocomplete="off"></label>
+      <div id="fsels" class="fp-sels"></div>
+      <div class="fp-a"><button class="link" data-act="clearf">Annulla filtri</button><button class="btn" id="fapply" data-act="fclose"></button></div></div>`;
+  }
+  const sel=(id,label,opts,v)=>`<label class="fp-l">${label}<select data-filter="${id}"><option value="">Tutte</option>${opts.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select></label>`;
+  $("#chipsx").innerHTML=cats.map(c=>`<button class="chip ${c===ui.cat?"on":""}" data-act="cat" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#fbtn").innerHTML=`${FICON}<span>Filtri${nf?` · ${nf}`:""}</span>`; $("#fbtn").classList.toggle("on",nf>0);
+  $("#fsels").innerHTML=sel("line","Linea",lines,ui.line)+sel("need","Esigenza",needs,ui.need)+sel("tex","Texture",texs,ui.tex);
+  $("#fapply").textContent=`Mostra ${list.length} prodotti`;
+  $("#fcount").innerHTML=`${list.length} prodotti${nf?` · <button class="link" data-act="clearf">Annulla filtri</button>`:""}`;
+  $("#fgrid").innerHTML=list.length?`<div class="grid g4">${list.slice(0,ui.limit).map(pcard).join("")}</div>${list.length>ui.limit?`<div style="text-align:center;margin-top:40px"><button class="btn ghost" data-act="more">Mostra altri prodotti (${list.length-ui.limit})</button></div>`:""}`:`<div class="empty">Nessun prodotto trovato.</div>`;
+  const on=$("#chipsx .chip.on"); if(on){const bx=$("#chipsx"); bx.scrollTo({left:Math.max(0,on.offsetLeft-bx.offsetLeft-12),behavior:"smooth"})}
 }
+/* dopo un cambio di categoria/filtro: torna all'inizio dell'elenco se lo si era superato */
+function toGridTop(){ const b=$("#shopbar"), g=$("#fcount"); if(!b||!g) return; const top=g.getBoundingClientRect().top+scrollY-b.offsetHeight-(document.querySelector("header.top").offsetHeight)-8; if(scrollY>top) window.scrollTo({top,behavior:"smooth"}) }
+function openFilters(o){ const p=$("#fpanel"), sc=$("#fscrim"); if(!p) return; p.classList.toggle("open",o); sc.classList.toggle("show",o); document.body.classList.toggle("fopen",o) }
 function pcard(p){
   const out=!p.avail;
   return `<div class="prod"><div class="pimg ${p.img?"has":""}" style="background:${bg(p)}" data-act="prod" data-id="${p.id}">${p.img?`<img src="${esc(thumb(p.img,420))}" data-o="${esc(R(p.img))}" alt="${esc(p.name)}" loading="lazy" decoding="async" onload="this.classList.add('ok');this.parentNode.classList.add('done')" onerror="imgFail(this)">`:`<div class="bottle"></div>`}</div>
@@ -949,7 +1007,7 @@ function changeQty(id,d){
   saveCart(); renderDrawer(); renderNav(route()); renderCartPill();
 }
 function openDrawer(){renderDrawer();renderNav(route());$("#drawer").classList.add("show");$("#scrim").classList.add("show");renderCartPill()}
-function closeAll(){["#drawer","#scrim","#modal"].forEach(s=>$(s).classList.remove("show"));ui.done=null;renderCartPill()}
+function closeAll(){["#drawer","#scrim","#modal"].forEach(s=>$(s).classList.remove("show"));ui.done=null;openFilters(false);renderCartPill()}
 function renderDrawer(){
   const items=cartItems(); let body, foot="";
   if(ui.done){
@@ -1107,8 +1165,10 @@ document.addEventListener("click",e=>{
     case "wa": {const n=($("#wa-nome")?.value||"").trim();ui.done=sendWA(cartItems(),n);cart=[];saveCart();renderDrawer();renderNav(route());break;}
     case "wa1": {const p=prod(id);if(p){sendWA([{qty:1,p}],"");toast("Apro WhatsApp…")}break;}
     case "shopnow": closeAll();location.hash="#/shop";break;
-    case "cat": ui.cat=t.dataset.cat;ui.limit=12;renderGrid();break;
-    case "clearf": ui.line=ui.need=ui.tex="";ui.limit=12;renderGrid();break;
+    case "cat": ui.cat=t.dataset.cat;ui.limit=12;renderGrid();toGridTop();break;
+    case "filters": openFilters(true);break;
+    case "fclose": openFilters(false);toGridTop();break;
+    case "clearf": ui.line=ui.need=ui.tex="";ui.q="";{const qi=$("#q");if(qi)qi.value=""}ui.limit=12;renderGrid();break;
     case "bulk": {const v=t.dataset.v==="1";adminList().forEach(({it})=>it.active=v);persist();render(true);break;}
     case "bas": {const row=$("#barow");if(row){const w=row.firstElementChild.getBoundingClientRect().width+18;row.scrollBy({left:w*(+t.dataset.d),behavior:"smooth"})}break;}
     case "more": ui.limit+=12;renderGrid();break;
